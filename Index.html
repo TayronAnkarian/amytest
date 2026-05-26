@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caffè Firenze</title>
+
+    <style>
+
+        body{
+            margin: 0;
+            padding: 0;
+            background-color: #e8dccb;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* NAVBAR */
+
+        .nav-bar{
+            background-color: #4a2c2a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+        }
+
+        .titulo{
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+
+        nav{
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a{
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        nav a:hover{
+            color: #d4a373;
+        }
+
+        /* FOTO PRINCIPAL */
+
+        .hero img{
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* TEXTO */
+
+        .texto{
+            text-align: center;
+            padding: 50px 30px;
+        }
+
+        .texto h2{
+            font-size: 60px;
+            color: black;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .texto p{
+            font-size: 24px;
+            color: #3d2b1f;
+            font-weight: bold;
+            max-width: 1000px;
+            margin: auto;
+            line-height: 1.8;
+        }
+
+        /* CARRITO */
+
+        .carrito{
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            width: 280px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .carrito h2{
+            color: #4a2c2a;
+        }
+
+        .carrito h3{
+            color: #6b3e3b;
+        }
+
+        #lista-carrito{
+            color: #4a2c2a;
+            padding-left: 20px;
+        }
+
+        /* TARJETAS */
+
+        .cards{
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card{
+            background-color: white;
+            width: 300px;
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: center;
+            box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+        }
+
+        .card:hover{
+            transform: translateY(-10px);
+        }
+
+        .card img{
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .card h3{
+            font-size: 30px;
+            color: #4a2c2a;
+        }
+
+        .card p{
+            font-size: 18px;
+            padding: 0 20px;
+            color: #666;
+        }
+
+        /* CANTIDAD */
+
+        .cantidad{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .cantidad button{
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 50%;
+            background-color: #4a2c2a;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .cantidad input{
+            width: 60px;
+            text-align: center;
+            padding: 5px;
+            border-radius: 10px;
+            border: 1px solid #999;
+            font-size: 18px;
+        }
+
+        .comprar{
+            background-color: #4a2c2a;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .comprar:hover{
+            background-color: #6b3e3b;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="nav-bar">
+
+        <h1 class="titulo">Caffè Firenze</h1>
+
+        <nav>
+            <a href="menu.html">Menú</a>
+            <a href="servicios.html">Servicios</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+    </header>
+
+    <!-- FOTO -->
+
+    <section class="hero">
+
+        <img src="maria.png" alt="Cafetería italiana">
+
+    </section>
+
+    <!-- TEXTO DEBAJO -->
+
+    <section class="texto">
+
+        <h2>Bienvenidos a Caffè Firenze</h2>
+
+        <p>
+            Disfruta de deliciosos cafés italianos, desayunos artesanales,
+            postres y bebidas preparadas con gran calidad y sabor.
+            Vive una experiencia elegante y acogedora inspirada en las
+            tradicionales cafeterías de Italia.
+        </p>
+
+    </section>
+
+    <!-- CARRITO -->
+
+    <div class="carrito">
+
+        <h2>🛒 Carrito</h2>
+
+        <ul id="lista-carrito"></ul>
+
+        <h3>Total productos: <span id="contador">0</span></h3>
+
+    </div>
+
+    <!-- TARJETAS -->
+
+    <section class="cards">
+
+        <!-- CARD 1 -->
+
+        <div class="card">
+
+            <img src="crrr.png" alt="">
+
+            <h3>croissants</h3>
+
+            <p> sabroso y esponjoso croissants .</p>
+
+            <div class="cantidad">
+
+                <button onclick="cambiarCantidad('cantidad1',-1)">-</button>
+
+                <input type="number" value="1" min="1" id="cantidad1">
+
+                <button onclick="cambiarCantidad('cantidad1',1)">+</button>
+
+            </div>
+
+            <button class="comprar"
+            onclick="agregarCarrito('Cappuccino','cantidad1')">
+
+                Comprar
+
+            </button>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="card">
+
+            <img src="yuuu.png" alt="">
+
+            <h3>Latte</h3>
+
+            <p>Delicioso café suave y dulce.</p>
+
+            <div class="cantidad">
+
+                <button onclick="cambiarCantidad('cantidad2',-1)">-</button>
+
+                <input type="number" value="1" min="1" id="cantidad2">
+
+                <button onclick="cambiarCantidad('cantidad2',1)">+</button>
+
+            </div>
+
+            <button class="comprar"
+            onclick="agregarCarrito('Latte','cantidad2')">
+
+                Comprar
+
+            </button>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="card">
+
+            <img src="miayuu.png" alt="">
+
+            <h3>Espresso</h3>
+
+            <p>Intenso y lleno de sabor.</p>
+
+            <div class="cantidad">
+
+                <button onclick="cambiarCantidad('cantidad3',-1)">-</button>
+
+                <input type="number" value="1" min="1" id="cantidad3">
+
+                <button onclick="cambiarCantidad('cantidad3',1)">+</button>
+
+            </div>
+
+            <button class="comprar"
+            onclick="agregarCarrito('Espresso','cantidad3')">
+
+                Comprar
+
+            </button>
+
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div class="card">
+
+            <img src="pp.png" alt="">
+
+            <h3>cream puff</h3>
+
+            <p>cremoso cream puff.</p>
+
+            <div class="cantidad">
+
+                <button onclick="cambiarCantidad('cantidad4',-1)">-</button>
+
+                <input type="number" value="1" min="1" id="cantidad4">
+
+                <button onclick="cambiarCantidad('cantidad4',1)">+</button>
+
+            </div>
+
+            <button class="comprar"
+            onclick="agregarCarrito('Mocaccino','cantidad4')">
+
+                Comprar
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        let total = 0;
+
+        function cambiarCantidad(id, cambio){
+
+            let input = document.getElementById(id);
+
+            let valor = parseInt(input.value);
+
+            valor += cambio;
+
+            if(valor < 1){
+                valor = 1;
+            }
+
+            input.value = valor;
+        }
+
+        function agregarCarrito(producto, idCantidad){
+
+            let cantidad = parseInt(
+                document.getElementById(idCantidad).value
+            );
+
+            let lista = document.getElementById("lista-carrito");
+
+            let item = document.createElement("li");
+
+            item.textContent = producto + " x" + cantidad;
+
+            lista.appendChild(item);
+
+            total += cantidad;
+
+            document.getElementById("contador").textContent = total;
+        }
+
+    </script>
+
+</body>
+
+</html>
