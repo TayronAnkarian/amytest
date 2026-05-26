@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caffè Firenze</title>
+
+<style>
+
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #e8dccb;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CARRITO */
+
+.carrito{
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    width: 260px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+}
+
+.carrito h2{
+    color: #4a2c2a;
+    margin-top: 0;
+}
+
+#lista-carrito{
+    padding-left: 20px;
+    color: #4a2c2a;
+}
+
+/* TARJETAS */
+
+.cards{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 50px;
+    flex-wrap: wrap;
+}
+
+.card{
+    background-color: white;
+    width: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+}
+
+.card img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.card h3{
+    font-size: 28px;
+    color: #4a2c2a;
+}
+
+.card p{
+    font-size: 18px;
+    padding: 0 20px;
+    color: #666;
+}
+
+/* CANTIDAD */
+
+.cantidad{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.cantidad button{
+    width: 35px;
+    height: 35px;
+    border: none;
+    background-color: #4a2c2a;
+    color: white;
+    font-size: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.cantidad input{
+    width: 60px;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 1px solid #999;
+    padding: 5px;
+}
+
+.comprar{
+    background-color: #4a2c2a;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.comprar:hover{
+    background-color: #6b3e3b;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CARRITO -->
+<div class="carrito">
+    <h2>🛒 Carrito</h2>
+    <ul id="lista-carrito"></ul>
+</div>
+
+<section class="cards">
+
+    <!-- TARJETA 1 -->
+    <div class="card">
+        <img src="miauu.png" alt="">
+        <h3>Cappuccino</h3>
+        <p>Café cremoso con leche espumada.</p>
+
+        <div class="cantidad">
+            <button onclick="cambiarCantidad('cantidad1',-1)">-</button>
+
+            <input type="number" value="1" min="1" id="cantidad1">
+
+            <button onclick="cambiarCantidad('cantidad1',1)">+</button>
+        </div>
+
+        <button class="comprar"
+        onclick="agregarCarrito('Cappuccino','cantidad1')">
+        Comprar
+        </button>
+    </div>
+
+    <!-- TARJETA 2 -->
+    <div class="card">
+        <img src="pasta.png" alt="">
+        <h3>Canelones</h3>
+        <p>Deliciosa pasta italiana.</p>
+
+        <div class="cantidad">
+            <button onclick="cambiarCantidad('cantidad2',-1)">-</button>
+
+            <input type="number" value="1" min="1" id="cantidad2">
+
+            <button onclick="cambiarCantidad('cantidad2',1)">+</button>
+        </div>
+
+        <button class="comprar"
+        onclick="agregarCarrito('Latte','cantidad2')">
+        Comprar
+        </button>
+    </div>
+
+    <!-- TARJETA 3 -->
+    <div class="card">
+        <img src="nn.png" alt="">
+        <h3>Siciliani</h3>
+        <p>Intenso y lleno de sabor.</p>
+
+        <div class="cantidad">
+            <button onclick="cambiarCantidad('cantidad3',-1)">-</button>
+
+            <input type="number" value="1" min="1" id="cantidad3">
+
+            <button onclick="cambiarCantidad('cantidad3',1)">+</button>
+        </div>
+
+        <button class="comprar"
+        onclick="agregarCarrito('Espresso','cantidad3')">
+        Comprar
+        </button>
+    </div>
+
+    <!-- TARJETA 4 -->
+    <div class="card">
+        <img src="agua.png" alt="">
+        <h3>Mocaccino</h3>
+        <p>Café con chocolate y crema deliciosa.</p>
+
+        <div class="cantidad">
+            <button onclick="cambiarCantidad('cantidad4',-1)">-</button>
+
+            <input type="number" value="1" min="1" id="cantidad4">
+
+            <button onclick="cambiarCantidad('cantidad4',1)">+</button>
+        </div>
+
+        <button class="comprar"
+        onclick="agregarCarrito('Mocaccino','cantidad4')">
+        Comprar
+        </button>
+    </div>
+
+    <!-- TARJETA 5 -->
+    <div class="card">
+        <img src="bicocho.png" alt="">
+        <h3>Tiramisu</h3>
+        <p>Tiramisu delicio y de buena calidad.</p>
+
+        <div class="cantidad">
+            <button onclick="cambiarCantidad('cantidad5',-1)">-</button>
+
+            <input type="number" value="1" min="1" id="cantidad5">
+
+            <button onclick="cambiarCantidad('cantidad5',1)">+</button>
+        </div>
+
+        <button class="comprar"
+        onclick="agregarCarrito('Frappé','cantidad5')">
+        Comprar
+        </button>
+    </div>
+
+    <!-- TARJETA 6 -->
+    <div class="card">
+        <img src="chocolate.png" alt="">
+        <h3>Chocolate</h3>
+        <p>Chocolate caliente cremoso.</p>
+
+        <div class="cantidad">
+            <button onclick="cambiarCantidad('cantidad6',-1)">-</button>
+
+            <input type="number" value="1" min="1" id="cantidad6">
+
+            <button onclick="cambiarCantidad('cantidad6',1)">+</button>
+        </div>
+
+        <button class="comprar"
+        onclick="agregarCarrito('Chocolate','cantidad6')">
+        Comprar
+        </button>
+    </div>
+
+</section>
+
+<script>
+
+function cambiarCantidad(id, cambio){
+
+    let input = document.getElementById(id);
+
+    let valor = parseInt(input.value);
+
+    valor += cambio;
+
+    if(valor < 1){
+        valor = 1;
+    }
+
+    input.value = valor;
+}
+
+function agregarCarrito(producto, idCantidad){
+
+    let cantidad = document.getElementById(idCantidad).value;
+
+    let lista = document.getElementById('lista-carrito');
+
+    let item = document.createElement('li');
+
+    item.textContent = producto + " x" + cantidad;
+    lista.appendChild(item);
+}
+
+</script>
+
+</body>
+</html> 
